@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pricing Pressure & Discount Lab • Rising Rose</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Link your existing Money Alignment Lab / EcoSystem CSS here -->
+  <!-- <link rel="stylesheet" href="rr-styles.css" /> -->
+
+  <style>
+    /* Minimal structural styles so you can see it; override with your RR CSS */
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f7;
+      color: #222;
+    }
+
+    .rr-lab-shell {
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 2rem 1.5rem 3rem;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .rr-lab-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .rr-lab-title {
+      font-size: 1.6rem;
+      margin: 0 0 0.25rem;
+    }
+
+    .rr-lab-subtitle {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .rr-lab-intro {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 0.75rem;
+    }
+
+    .rr-progress-bar {
+      position: relative;
+      margin: 1.5rem 0 1.75rem;
+      height: 6px;
+      border-radius: 999px;
+      background: #e5e6ec;
+      overflow: hidden;
+    }
+
+    .rr-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #c26da0; /* adjust to RR accent */
+      transition: width 0.3s ease;
+    }
+
+    .rr-progress-label {
+      font-size: 0.8rem;
+      color: #777;
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    .rr-step {
+      display: none;
+    }
+
+    .rr-step.active {
+      display: block;
+    }
+
+    .rr-step-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .rr-step-subtitle {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .rr-question-block {
+      margin-bottom: 1.25rem;
+    }
+
+    .rr-question-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .rr-options {
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .rr-option {
+      display: block;
+      font-size: 0.9rem;
+      margin: 0.2rem 0;
+      cursor: pointer;
+    }
+
+    .rr-option input {
+      margin-right: 0.35rem;
+    }
+
+    .rr-reflect-label {
+      font-size: 0.85rem;
+      color: #666;
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    .rr-reflect-input {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .rr-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.75rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .rr-btn {
+      appearance: none;
+      border-radius: 999px;
+      border: none;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .rr-btn-primary {
+      background: #c26da0;
+      color: #fff;
+    }
+
+    .rr-btn-primary:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .rr-btn-secondary {
+      background: #f1f1f5;
+      color: #444;
+    }
+
+    .rr-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .rr-results-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .rr-results-heading {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .rr-results-text {
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.5;
+      margin: 0.15rem 0 0.35rem;
+    }
+
+    .rr-results-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+
+    .rr-footer-note {
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .rr-lab-shell {
+        margin: 0.75rem;
+        padding: 1.5rem 1.1rem 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rr-lab-shell">
+    <!-- Header -->
+    <header class="rr-lab-header">
+      <h1 class="rr-lab-title">Pricing Pressure &amp; Discount Lab</h1>
+      <p class="rr-lab-subtitle">
+        A tiny Rising Rose lab to spot your pricing pressure, name your discount patterns, and choose aligned pricing and boundaries for your next offer.
+      </p>
+      <p class="rr-lab-intro">
+        We’ll move in five small passes. No shame, no fixing you—just clear patterns, nervous‑system‑aware choices, and a price you can actually stand behind.
+      </p>
+
+      <div class="rr-progress-bar">
+        <div class="rr-progress-fill" id="rrProgressFill"></div>
+      </div>
+      <div class="rr-progress-label" id="rrProgressLabel">Step 1 of 5</div>
+    </header>
+
+    <!-- STEP 1: CURRENT PRESSURE -->
+    <section class="rr-step active" data-step="1">
+      <h2 class="rr-step-title">Step 1 • Where the pressure is</h2>
+      <p class="rr-step-subtitle">
+        First, let’s name the real source of pressure around this offer so you’re not solving the wrong problem with discounts.
+      </p>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">When you think about pricing this offer, what tightens first?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q1_tighten" value="money_gap" />
+            “I need money now, and this has to sell.”
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q1_tighten" value="people" />
+            “My people are stretched; I don’t want to hurt them.”
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q1_tighten" value="worth" />
+            “Who am I to charge that? What if they say no?”
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q1_tighten" value="confusion" />
+            “I have no idea what the number should be.”
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">What’s most true about this season of your money right now?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q1_season" value="survival" />
+            Survival mode: I’m plugging holes and reacting.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q1_season" value="transition" />
+            Transition: I’m shifting models or offers and things feel wobbly.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q1_season" value="steady" />
+            Steady enough: I have some breathing room and options.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q1_season" value="resourced" />
+            Resourced: I can play a longer game with this offer.
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-reflect-label">Anything your body is already telling you about this offer’s price?</div>
+        <textarea id="reflect_1" class="rr-reflect-input" placeholder="Example: I shrink when I imagine saying $X out loud, or I feel angry when I picture discounting it again."></textarea>
+      </div>
+
+      <div class="rr-nav">
+        <button class="rr-btn rr-btn-secondary" type="button" disabled>Back</button>
+        <button class="rr-btn rr-btn-primary" type="button" id="next1">Next</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: DISCOUNT PATTERN -->
+    <section class="rr-step" data-step="2">
+      <h2 class="rr-step-title">Step 2 • Your discount pattern</h2>
+      <p class="rr-step-subtitle">
+        Now, let’s notice how you usually respond to that pressure—especially where you tend to undercharge or offer discounts by default.
+      </p>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">What do you most often do when someone hesitates at your price?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q2_hesitate" value="drop_price" />
+            Drop the price quickly or offer a “special” rate.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q2_hesitate" value="add_bonus" />
+            Add more sessions, access, or bonuses for the same price.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q2_hesitate" value="payment_plan" />
+            Offer a payment plan that quietly underpays you over time.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q2_hesitate" value="freeze" />
+            Freeze, back away, or tell them to “come back later.”
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">Which of these feels most like your recurring discount pattern?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q2_pattern" value="overgive" />
+            Over‑giving: stacking in more and more until you’re exhausted.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q2_pattern" value="undercharge" />
+            Under‑charging: keeping prices low “for now” for months or years.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q2_pattern" value="secret_discount" />
+            Secret discounts: changing your price person by person.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q2_pattern" value="collapse" />
+            Collapse: canceling, pausing, or never actually selling the thing.
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-reflect-label">If this pattern had a headline, what would it be?</div>
+        <textarea id="reflect_2" class="rr-reflect-input" placeholder="Example: “I keep rescuing everyone from my prices except myself.”"></textarea>
+      </div>
+
+      <div class="rr-nav">
+        <button class="rr-btn rr-btn-secondary" type="button" id="back2">Back</button>
+        <button class="rr-btn rr-btn-primary" type="button" id="next2">Next</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: VALUE + BOUNDARY -->
+    <section class="rr-step" data-step="3">
+      <h2 class="rr-step-title">Step 3 • What this offer is really holding</h2>
+      <p class="rr-step-subtitle">
+        Free is not the problem here. Let’s name the true value and boundary of this specific offer so you’re not trying to “fix” it with cheaper numbers.
+      </p>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">For this offer, what are you really holding for someone?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q3_value" value="clarity" />
+            Clarity and language: helping them name what’s real and what they want.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q3_value" value="plan" />
+            A concrete plan or map: “here’s what to do next and in what order.”
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q3_value" value="practice" />
+            Practice and regulation: a room to try new moves without shame.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q3_value" value="deep_shift" />
+            Deep pattern shift: walking with them through a real re‑patterning.
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">What is the cleanest boundary that would protect you in this offer?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q3_boundary" value="time" />
+            A firm time boundary (length of sessions, response windows, end date).
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q3_boundary" value="access" />
+            A clear access boundary (how, when, and where they can reach you).
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q3_boundary" value="scope" />
+            A scope boundary (what is and isn’t included in this specific offer).
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q3_boundary" value="mix" />
+            A simple mix of all three named explicitly.
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-reflect-label">In one sentence, describe this offer in plain language with one clear boundary.</div>
+        <textarea id="reflect_3" class="rr-reflect-input" placeholder="Example: A 90‑minute mapping session with email support for 7 days, not ongoing coaching."></textarea>
+      </div>
+
+      <div class="rr-nav">
+        <button class="rr-btn rr-btn-secondary" type="button" id="back3">Back</button>
+        <button class="rr-btn rr-btn-primary" type="button" id="next3">Next</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: ALIGNED PRICE BAND -->
+    <section class="rr-step" data-step="4">
+      <h2 class="rr-step-title">Step 4 • Your aligned price band</h2>
+      <p class="rr-step-subtitle">
+        Now let’s land on a price band that honors the value and your nervous system, instead of reacting to pressure or comparison.
+      </p>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">For most people landing here, where are they in your world?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q4_stage" value="first_step" />
+            This is their first real paid step with me.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q4_stage" value="warm" />
+            They’ve been in my free world for a while and are now ready for more.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q4_stage" value="current" />
+            They’re current or past clients stepping into the next layer.
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">Which description fits this offer most accurately?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q4_type" value="starter" />
+            A focused starter or diagnostic step.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q4_type" value="mid" />
+            A mid‑tier series where we start practicing the change.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q4_type" value="core" />
+            A core container that holds them through a full pattern shift.
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">Which price range can you imagine saying out loud and holding without apologizing?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q4_band" value="47-97" />
+            $47–$97
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q4_band" value="97-197" />
+            $97–$197
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q4_band" value="197-397" />
+            $197–$397
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q4_band" value="397-997" />
+            $397–$997
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-reflect-label">Any numbers your body says a clear “no” to right now?</div>
+        <textarea id="reflect_4" class="rr-reflect-input" placeholder="Name them here so you don’t override yourself or discount under pressure."></textarea>
+      </div>
+
+      <div class="rr-nav">
+        <button class="rr-btn rr-btn-secondary" type="button" id="back4">Back</button>
+        <button class="rr-btn rr-btn-primary" type="button" id="next4">Next</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: DISCOUNT RULES -->
+    <section class="rr-step" data-step="5">
+      <h2 class="rr-step-title">Step 5 • Your discount rules</h2>
+      <p class="rr-step-subtitle">
+        Finally, let’s sketch the simple discount and access rules that will protect both you and your people the next time pressure shows up.
+      </p>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">When, if ever, do you want to offer discounts for this offer?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q5_when" value="none" />
+            I don’t offer discounts on this offer. I might offer other accessible options instead.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q5_when" value="launch" />
+            Only during specific launches or windows with clear start/end dates.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q5_when" value="equity" />
+            Through an equity/access pathway with clear criteria (not case‑by‑case panic).
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q5_when" value="custom" />
+            In rare, custom situations I define in advance (not on the fly).
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-question-label">How will you communicate these discounts or access options?</div>
+        <div class="rr-options">
+          <label class="rr-option">
+            <input type="radio" name="q5_communicate" value="page" />
+            Clearly on the offer page with simple language.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q5_communicate" value="email" />
+            In a dedicated email or info sheet I can send on request.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q5_communicate" value="application" />
+            Inside an application form with a few grounded questions.
+          </label>
+          <label class="rr-option">
+            <input type="radio" name="q5_communicate" value="mix" />
+            A small mix of the above, written down once so I’m not improvising.
+          </label>
+        </div>
+      </div>
+
+      <div class="rr-question-block">
+        <div class="rr-reflect-label">In one sentence, write your new “I don’t discount on the fly” boundary in your own words.</div>
+        <textarea id="reflect_5" class="rr-reflect-input" placeholder="Example: I don’t adjust prices in the moment; I offer payment plans and a few clearly named access options instead."></textarea>
+      </div>
+
+      <div class="rr-nav">
+        <button class="rr-btn rr-btn-secondary" type="button" id="back5">Back</button>
+        <button class="rr-btn rr-btn-primary" type="button" id="finish">See my pricing map</button>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="rr-step" data-step="6">
+      <h2 class="rr-step-title">Your Pricing Pressure &amp; Discount Map</h2>
+      <p class="rr-step-subtitle">
+        Here’s the simple map you just created: where the pressure is, how you tend to respond, and the pricing and discount rules you’re choosing next.
+      </p>
+
+      <div class="rr-results-block">
+        <div class="rr-results-heading">Where the pressure is</div>
+        <p class="rr-results-text" id="result_pressure"></p>
+
+        <div class="rr-results-heading">Your discount pattern</div>
+        <p class="rr-results-text" id="result_pattern"></p>
+
+        <div class="rr-results-heading">Offer value + boundary</div>
+        <p class="rr-results-text" id="result_offer"></p>
+
+        <div class="rr-results-heading">Aligned price band</div>
+        <p class="rr-results-text" id="result_pricing"></p>
+
+        <div class="rr-results-heading">Discount &amp; access rules</div>
+        <p class="rr-results-text" id="result_rules"></p>
+      </div>
+
+      <p class="rr-footer-note">
+        Your next micro‑step is not to change this map every time someone hesitates—it’s to test it. Hold your new price, use your written discount rules, and notice what shifts in your body, your clients, and your money.
+      </p>
+
+      <div class="rr-nav">
+        <button class="rr-btn rr-btn-secondary" type="button" id="restart">Start over</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // STATE
+    const state = {
+      pressure: "",
+      pattern: "",
+      offer: "",
+      pricingBand: "",
+      rules: ""
+    };
+
+    const steps = document.querySelectorAll(".rr-step");
+    const progressFill = document.getElementById("rrProgressFill");
+    const progressLabel = document.getElementById("rrProgressLabel");
+    const totalSteps = 5; // excluding results step
+
+    function showStep(stepNumber) {
+      steps.forEach(step => {
+        step.classList.toggle("active", step.dataset.step === String(stepNumber));
+      });
+      if (stepNumber <= totalSteps) {
+        const pct = (stepNumber - 0.5) / totalSteps * 100;
+        progressFill.style.width = pct + "%";
+        progressLabel.textContent = "Step " + stepNumber + " of " + totalSteps;
+      } else {
+        progressFill.style.width = "100%";
+        progressLabel.textContent = "Summary";
+      }
+    }
+
+    // Helper to get selected radio value
+    function getRadioValue(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : "";
+    }
+
+    // STEP 1 -> 2
+    document.getElementById("next1").addEventListener("click", () => {
+      const tighten = getRadioValue("q1_tighten");
+      const season = getRadioValue("q1_season");
+      if (!tighten || !season) return;
+
+      let pressureSummary = "";
+
+      if (tighten === "money_gap") {
+        pressureSummary = "Primary pressure: immediate money needs and fear this offer won’t sell.";
+      } else if (tighten === "people") {
+        pressureSummary = "Primary pressure: care for your people and fear of harming or stretching them.";
+      } else if (tighten === "worth") {
+        pressureSummary = "Primary pressure: worthiness and fear of being “too much” or rejected.";
+      } else {
+        pressureSummary = "Primary pressure: confusion and not having a clear anchor number yet.";
+      }
+
+      let seasonSummary = "";
+
+      if (season === "survival") {
+        seasonSummary = "Money season: survival mode, patching holes and reacting day to day.";
+      } else if (season === "transition") {
+        seasonSummary = "Money season: transition, shifting models or offers with wobble.";
+      } else if (season === "steady") {
+        seasonSummary = "Money season: steady enough to experiment with more grounded pricing.";
+      } else {
+        seasonSummary = "Money season: resourced enough to play a longer game with this offer.";
+      }
+
+      state.pressure = pressureSummary + " " + seasonSummary;
+      showStep(2);
+    });
+
+    // STEP 2 back/next
+    document.getElementById("back2").addEventListener("click", () => showStep(1));
+
+    document.getElementById("next2").addEventListener("click", () => {
+      const hesitate = getRadioValue("q2_hesitate");
+      const pattern = getRadioValue("q2_pattern");
+      if (!hesitate || !pattern) return;
+
+      let patternSummary = "";
+
+      if (pattern === "overgive") {
+        patternSummary = "Core pattern: over‑giving and stretching the container instead of the price.";
+      } else if (pattern === "undercharge") {
+        patternSummary = "Core pattern: under‑charging and leaving prices in “for now” mode for too long.";
+      } else if (pattern === "secret_discount") {
+        patternSummary = "Core pattern: quiet, case‑by‑case discounts that blur your own boundaries.";
+      } else {
+        patternSummary = "Core pattern: collapsing the offer instead of holding your price.";
+      }
+
+      let hesitateSummary = "";
+
+      if (hesitate === "drop_price") {
+        hesitateSummary = "When someone hesitates, you tend to drop the price or offer a “special” on the fly.";
+      } else if (hesitate === "add_bonus") {
+        hesitateSummary = "When someone hesitates, you tend to add more and more in to make it feel worth it.";
+      } else if (hesitate === "payment_plan") {
+        hesitateSummary = "When someone hesitates, you tend to create payment plans that actually underpay you.";
+      } else {
+        hesitateSummary = "When someone hesitates, you tend to freeze or back away instead of staying in the conversation.";
+      }
+
+      const headline = document.getElementById("reflect_2").value.trim();
+      state.pattern = hesitateSummary + " " + patternSummary + (headline ? " Your headline for this pattern: “" + headline + "”." : "");
+      showStep(3);
+    });
+
+    // STEP 3 back/next
+    document.getElementById("back3").addEventListener("click", () => showStep(2));
+
+    document.getElementById("next3").addEventListener("click", () => {
+      const value = getRadioValue("q3_value");
+      const boundary = getRadioValue("q3_boundary");
+      if (!value || !boundary) return;
+
+      let valueSummary = "";
+
+      if (value === "clarity") {
+        valueSummary = "This offer is holding clarity and language so they can finally name what’s real and what they want.";
+      } else if (value === "plan") {
+        valueSummary = "This offer is holding a concrete map of next moves and timing.";
+      } else if (value === "practice") {
+        valueSummary = "This offer is holding a regulated room to practice new moves without shame.";
+      } else {
+        valueSummary = "This offer is holding a deep pattern shift, not just quick tips or one‑off advice.";
+      }
+
+      let boundarySummary = "";
+
+      if (boundary === "time") {
+        boundarySummary = "Core boundary: time—how long you’re available and when this offer ends.";
+      } else if (boundary === "access") {
+        boundarySummary = "Core boundary: access—how, when, and where they can reach you.";
+      } else if (boundary === "scope") {
+        boundarySummary = "Core boundary: scope—what is and isn’t included inside this container.";
+      } else {
+        boundarySummary = "Core boundary: a simple mix of time, access, and scope named explicitly.";
+      }
+
+      const sentence = document.getElementById("reflect_3").value.trim();
+      state.offer = valueSummary + " " + boundarySummary + (sentence ? " Your plain‑language description: " + sentence : "");
+      showStep(4);
+    });
+
+    // STEP 4 back/next
+    document.getElementById("back4").addEventListener("click", () => showStep(3));
+
+    document.getElementById("next4").addEventListener("click", () => {
+      const stage = getRadioValue("q4_stage");
+      const type = getRadioValue("q4_type");
+      const band = getRadioValue("q4_band");
+      if (!stage || !type || !band) return;
+
+      let stageLabel = "";
+
+      if (stage === "first_step") {
+        stageLabel = "This is a first paid step, designed as a gentle on‑ramp.";
+      } else if (stage === "warm") {
+        stageLabel = "This offer is for warm people who’ve been in your free world a while.";
+      } else {
+        stageLabel = "This offer is for current or past clients stepping into a deeper layer.";
+      }
+
+      let typeLabel = "";
+
+      if (type === "starter") {
+        typeLabel = "Offer type: focused starter or diagnostic step.";
+      } else if (type === "mid") {
+        typeLabel = "Offer type: mid‑tier practice series.";
+      } else {
+        typeLabel = "Offer type: core container for full pattern work.";
+      }
+
+      state.pricingBand =
+        "Aligned price band: $" + band.replace("-", "–") +
+        ". " + stageLabel + " " + typeLabel +
+        " Choose one number inside this band that your body can hold and practice saying it out loud.";
+
+      showStep(5);
+    });
+
+    // STEP 5 back/finish
+    document.getElementById("back5").addEventListener("click", () => showStep(4));
+
+    document.getElementById("finish").addEventListener("click", () => {
+      const when = getRadioValue("q5_when");
+      const communicate = getRadioValue("q5_communicate");
+      if (!when || !communicate) return;
+
+      let whenSummary = "";
+
+      if (when === "none") {
+        whenSummary = "Discount rule: you do not discount this offer. You create other accessible options instead of cutting this container’s price.";
+      } else if (when === "launch") {
+        whenSummary = "Discount rule: you only offer discounts during clearly defined launch windows with start and end dates.";
+      } else if (when === "equity") {
+        whenSummary = "Discount rule: you offer equity or access pricing through a specific pathway with clear criteria.";
+      } else {
+        whenSummary = "Discount rule: you reserve rare, custom discounts you decide in advance, not in the moment under pressure.";
+      }
+
+      let communicateSummary = "";
+
+      if (communicate === "page") {
+        communicateSummary = "You will communicate these rules directly on your offer page.";
+      } else if (communicate === "email") {
+        communicateSummary = "You will communicate these rules in a simple email or info sheet you can send when asked.";
+      } else if (communicate === "application") {
+        communicateSummary = "You will communicate these rules inside an application with a few grounded questions.";
+      } else {
+        communicateSummary = "You will write these rules once and reuse them across your page, emails, and applications so you’re not improvising.";
+      }
+
+      const boundarySentence = document.getElementById("reflect_5").value.trim();
+      state.rules = whenSummary + " " + communicateSummary + (boundarySentence ? " Your new boundary in your own words: " + boundarySentence : "");
+
+      // Fill results
+      document.getElementById("result_pressure").textContent =
+        state.pressure;
+
+      document.getElementById("result_pattern").textContent =
+        state.pattern;
+
+      document.getElementById("result_offer").textContent =
+        state.offer;
+
+      document.getElementById("result_pricing").textContent =
+        state.pricingBand;
+
+      document.getElementById("result_rules").textContent =
+        state.rules;
+
+      showStep(6);
+    });
+
+    // RESTART
+    document.getElementById("restart").addEventListener("click", () => {
+      // Reset radios and textareas
+      document.querySelectorAll("input[type=radio]").forEach(r => (r.checked = false));
+      document.querySelectorAll("textarea").forEach(t => (t.value = ""));
+      state.pressure = "";
+      state.pattern = "";
+      state.offer = "";
+      state.pricingBand = "";
+      state.rules = "";
+
+      showStep(1);
+    });
+
+    // Initialize
+    showStep(1);
+  </script>
+</body>
+</html>
